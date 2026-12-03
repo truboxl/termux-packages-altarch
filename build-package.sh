@@ -25,6 +25,7 @@ arm-vfpv3-d16)
 			-i "packages/$p/build.sh"
 	done
 	patch -p1 -i "$REPOROOT/termux-packages.$1.lf.patch"
+	git diff || :
 	#patch -p1 -i "$REPOROOT/termux-packages.$1.crlf.patch"
 
 	echo "[*] Setting up toolchain ..."
