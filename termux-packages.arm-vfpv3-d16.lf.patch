@@ -55,22 +55,16 @@
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
  
  	# librt and libpthread are built into libc on android, so setup them as symlinks
-new file mode 100644
---- /dev/null
-+++ b/packages/util-linux/misc-utils-fincore.c.patch
-@@ -0,0 +1,12 @@
-+diff -uNr a/misc-utils/fincore.c b/misc-utils/fincore.c
-+--- a/misc-utils/fincore.c	2026-08-04 18:59:56.376680260 +0800
-++++ b/misc-utils/fincore.c	2026-12-03 19:32:47.546099917 +0800
-+@@ -47,7 +47,7 @@
-+    e.g. 128MB on x86_64. ( = N_PAGES_IN_WINDOW * 4096 ). */
-+ #define N_PAGES_IN_WINDOW ((size_t)(32 * 1024))
-+ 
-+-#ifndef HAVE_CACHESTAT
-++#if !defined(HAVE_CACHESTAT) || defined(__TERMUX__)
-+ 
-+ #ifndef SYS_cachestat
-+ #if defined (__alpha__)
+--- a/packages/util-linux/build.sh
++++ b/packages/util-linux/build.sh
+@@ -27,6 +27,7 @@ TERMUX_PKG_ESSENTIAL=true
+ TERMUX_PKG_BREAKS="util-linux-dev"
+ TERMUX_PKG_REPLACES="util-linux-dev"
+ TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
++ac_cv_func_cachestat=no
+ ac_cv_func_setns=yes
+ ac_cv_func_statx=no
+ ac_cv_func_unshare=yes
 --- a/scripts/build/toolchain/termux_setup_toolchain_23c.sh
 +++ b/scripts/build/toolchain/termux_setup_toolchain_23c.sh
 @@ -44,7 +44,7 @@ termux_setup_toolchain_23c() {
