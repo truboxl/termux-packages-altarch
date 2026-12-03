@@ -1,5 +1,3 @@
-diff --git a/packages/ffmpeg/build.sh b/packages/ffmpeg/build.sh
-index bb46fc0c0f..83dc8a10f0 100644
 --- a/packages/ffmpeg/build.sh
 +++ b/packages/ffmpeg/build.sh
 @@ -49,7 +49,7 @@ termux_step_configure() {
@@ -11,8 +9,6 @@ index bb46fc0c0f..83dc8a10f0 100644
  			# use '-Wno-error=incompatible-pointer-types' with 32-bit ARM target to work around
  			# error: incompatible function pointer types initializing
  			# 'PFN_vkDebugUtilsMessengerCallbackEXT'... with an expression of type 'VkBool32`...
-diff --git a/packages/libgcrypt/build.sh b/packages/libgcrypt/build.sh
-index e9014a5982..31ef27a4d4 100644
 --- a/packages/libgcrypt/build.sh
 +++ b/packages/libgcrypt/build.sh
 @@ -11,6 +11,7 @@ TERMUX_PKG_BREAKS="libgcrypt-dev"
@@ -23,8 +19,6 @@ index e9014a5982..31ef27a4d4 100644
  ac_cv_func_getrandom=no
  ac_cv_func_getentropy=no
  "
-diff --git a/packages/libx265/source-CMakeLists.txt.patch b/packages/libx265/source-CMakeLists.txt.patch
-index 4170346803..8fbe854456 100644
 --- a/packages/libx265/source-CMakeLists.txt.patch
 +++ b/packages/libx265/source-CMakeLists.txt.patch
 @@ -23,8 +23,8 @@ index 5c6dda9..972bca3 100755
@@ -38,8 +32,6 @@ index 4170346803..8fbe854456 100644
       endif()
       if(ARM64)
           set(CPU_HAS_NEON 1)
-diff --git a/packages/ndk-sysroot/build.sh b/packages/ndk-sysroot/build.sh
-index ea92ec3854..0e1c8b267d 100644
 --- a/packages/ndk-sysroot/build.sh
 +++ b/packages/ndk-sysroot/build.sh
 @@ -83,7 +83,7 @@ termux_step_make_install() {
@@ -63,8 +55,22 @@ index ea92ec3854..0e1c8b267d 100644
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
  
  	# librt and libpthread are built into libc on android, so setup them as symlinks
-diff --git a/scripts/build/toolchain/termux_setup_toolchain_23c.sh b/scripts/build/toolchain/termux_setup_toolchain_23c.sh
-index 2ebb37d3aa..f453061e05 100644
+new file mode 100644
+--- /dev/null
++++ b/packages/util-linux/misc-utils-fincore.c.patch
+@@ -0,0 +1,12 @@
++diff -uNr a/misc-utils/fincore.c b/misc-utils/fincore.c
++--- a/misc-utils/fincore.c	2026-08-04 18:59:56.376680260 +0800
+++++ b/misc-utils/fincore.c	2026-12-03 19:32:47.546099917 +0800
++@@ -47,7 +47,7 @@
++    e.g. 128MB on x86_64. ( = N_PAGES_IN_WINDOW * 4096 ). */
++ #define N_PAGES_IN_WINDOW ((size_t)(32 * 1024))
++ 
++-#ifndef HAVE_CACHESTAT
+++#if !defined(HAVE_CACHESTAT) || defined(__TERMUX__)
++ 
++ #ifndef SYS_cachestat
++ #if defined (__alpha__)
 --- a/scripts/build/toolchain/termux_setup_toolchain_23c.sh
 +++ b/scripts/build/toolchain/termux_setup_toolchain_23c.sh
 @@ -44,7 +44,7 @@ termux_setup_toolchain_23c() {
