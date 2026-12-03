@@ -29,8 +29,8 @@ arm-vfpv3-d16)
 
 	echo "[*] Setting up toolchain ..."
 	t0=$(cut -d'.' -f1 /proc/uptime)
-	./scripts/setup-ubuntu.sh #&>/dev/null
-	./scripts/setup-android-sdk.sh #&>/dev/null
+	./scripts/setup-ubuntu.sh &>/dev/null
+	./scripts/setup-android-sdk.sh &>/dev/null
 	t1=$(cut -d'.' -f1 /proc/uptime)
 	echo "[*] Done ... $((t1-t0))s"
 
