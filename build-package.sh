@@ -22,13 +22,14 @@ arm-vfpv3-d16)
 		sed \
 			-e "s|^TERMUX_PKG_SRCURL=.*|TERMUX_PKG_SRCURL=https://dl.google.com/android/repository/android-ndk-r23c-linux.zip|" \
 			-e "s|^TERMUX_PKG_SHA256=.*|TERMUX_PKG_SHA256=6ce94604b77d28113ecd588d425363624a5228d9662450c48d2e4053f8039242|" \
+			-e "s|ndk-patches/\$TERMUX_PKG_VERSION|ndk-patches/${TERMUX_NDK_VERSION_NUM}${TERMUX_NDK_REVISION}|" \
 			-i "packages/$p/build.sh"
 	done
 	patch -p1 -i "$REPOROOT/termux-packages.$1.lf.patch"
 	git diff || :
 	#patch -p1 -i "$REPOROOT/termux-packages.$1.crlf.patch"
 
-	echo "[*] Setting up toolchain ..."
+	echo "[*] Setting up environment ..."
 	t0=$(cut -d'.' -f1 /proc/uptime)
 	./scripts/setup-ubuntu.sh &>/dev/null
 	./scripts/setup-android-sdk.sh &>/dev/null
