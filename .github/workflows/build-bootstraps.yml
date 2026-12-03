@@ -36,8 +36,7 @@ jobs:
           #- proot
           #- termux-keyring
           #- unzip
-          - golang
-          - rust
+          - ndk-sysroot
     runs-on: ubuntu-26.04
     steps:
       - name: Git clone
