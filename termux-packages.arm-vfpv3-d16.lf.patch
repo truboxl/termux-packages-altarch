@@ -34,24 +34,25 @@
           set(CPU_HAS_NEON 1)
 --- a/packages/ndk-sysroot/build.sh
 +++ b/packages/ndk-sysroot/build.sh
-@@ -83,7 +83,7 @@ termux_step_make_install() {
+@@ -83,19 +83,14 @@ termux_step_make_install() {
  	cp toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$TERMUX_HOST_PLATFORM/$TERMUX_PKG_API_LEVEL/*.o \
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
  
 -	cp toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$TERMUX_HOST_PLATFORM/libcompiler_rt-extras.a \
+-		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib/
+-
+-	cp toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$TERMUX_HOST_PLATFORM/libc++experimental.a \
 +	cp toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$TERMUX_HOST_PLATFORM/$TERMUX_PKG_API_LEVEL/libcompiler_rt-extras.a \
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib/
  
- 	cp toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$TERMUX_HOST_PLATFORM/libc++experimental.a \
-@@ -93,9 +93,9 @@ termux_step_make_install() {
+ 	NDK_ARCH=$TERMUX_ARCH
  	test $NDK_ARCH == 'i686' && NDK_ARCH='i386'
  
  	# clang requires libunwind on Android.
 -	cp toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/lib/linux/$NDK_ARCH/libatomic.a \
-+	find . -name libatomic.a && cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libatomic.a \
- 		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
+-		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
 -	cp toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/lib/linux/$NDK_ARCH/libunwind.a \
-+	find . -name libunwind.a && cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libunwind.a \
++	cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libunwind.a \
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
  
  	# librt and libpthread are built into libc on android, so setup them as symlinks
