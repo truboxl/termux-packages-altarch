@@ -48,10 +48,10 @@
  
  	# clang requires libunwind on Android.
 -	cp toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/lib/linux/$NDK_ARCH/libatomic.a \
-+	cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libatomic.a \
++	find . -name libatomic.a && cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libatomic.a \
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
 -	cp toolchains/llvm/prebuilt/linux-x86_64/lib/clang/21/lib/linux/$NDK_ARCH/libunwind.a \
-+	cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libunwind.a \
++	find . -name libunwind.a && cp toolchains/llvm/prebuilt/linux-x86_64/lib64/clang/12.0.9/lib/linux/$NDK_ARCH/libunwind.a \
  		$TERMUX_PKG_MASSAGEDIR/$TERMUX_PREFIX/lib
  
  	# librt and libpthread are built into libc on android, so setup them as symlinks

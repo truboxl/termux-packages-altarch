@@ -31,10 +31,10 @@ arm-vfpv3-d16)
 	#patch -p1 -i "$REPOROOT/termux-packages.$1.crlf.patch"
 
 	echo "[*] Setting up environment ..."
-	t0=$(cut -d'.' -f1 /proc/uptime)
+	t0=$(date +%s)
 	./scripts/setup-ubuntu.sh &>/dev/null
 	./scripts/setup-android-sdk.sh &>/dev/null
-	t1=$(cut -d'.' -f1 /proc/uptime)
+	t1=$(date +%s)
 	echo "[*] Done ... $((t1-t0))s"
 
 	rm -fr "$REPOROOT/output"
