@@ -36,7 +36,7 @@ jobs:
           #- proot
           #- termux-keyring
           #- unzip
-          - ndk-sysroot
+          - rust
     runs-on: ubuntu-26.04
     steps:
       - name: Git clone
@@ -44,12 +44,14 @@ jobs:
         with:
           submodules: true
       - name: Build bootstrap packages
+        env:
+          TERM: xterm-256color
         run: ./build-package.sh ${{ matrix.arch }} ${{ matrix.package }}
       - name: Packing and calculate checksum
         run: |
           # Files containing certain symbols (e.g. ":") will cause failure in actions/upload-artifact.
           # Archiving *.deb files in a tarball to avoid issues with uploading.
-          tar cf build.${{ matrix.arch }}.${{ matrix.package }}.${{ github.sha }}.tar output
+          tar --sort=name -cvf build.${{ matrix.arch }}.${{ matrix.package }}.${{ github.sha }}.tar output
           find ./output -name "*.deb" -exec sha256sum "{}" \; | sort -k2
       - name: Store artifacts
         uses: actions/upload-artifact@v4
