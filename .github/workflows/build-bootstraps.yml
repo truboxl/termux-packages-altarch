@@ -51,7 +51,6 @@ jobs:
         working-directory: ./termux-packages
         run: |
           ./scripts/setup-ubuntu.sh
-          ./scripts/setup-android-sdk.sh
       - name: Build bootstrap packages
         run: ./build-package.sh ${{ matrix.arch }} ${{ matrix.package }}
       - name: Packing and calculate checksum

@@ -58,6 +58,9 @@ esac
 echo "[*] Showing git diff if exists"
 git diff --color=always || :
 
+echo "[*] Set up Android NDK"
+./scripts/setup-android-sdk.sh
+
 echo "[*] Deleting output directory"
 rm -fr "$REPOROOT/output"
 
