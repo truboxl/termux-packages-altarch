@@ -16,27 +16,32 @@ arm-vfpv3-d16)
 	# last Android NDK that are built without NEON libs
 	TERMUX_NDK_VERSION_NUM=23
 	TERMUX_NDK_REVISION=c
-	patch -p1 -i "$REPOROOT/termux-packages.$1.lf.patch"
+	patch -p1 -i "$REPOROOT/ndk23c.patch"
+	patch -p1 -i "$REPOROOT/arm-vfpv3-d16.patch"
 	;;
 arm)
 	TERMUX_ARCH=arm
 	TERMUX_NDK_VERSION_NUM=23
 	TERMUX_NDK_REVISION=c
+	patch -p1 -i "$REPOROOT/ndk23c.patch"
 	;;
 i686)
 	TERMUX_ARCH=i686
 	TERMUX_NDK_VERSION_NUM=23
 	TERMUX_NDK_REVISION=c
+	patch -p1 -i "$REPOROOT/ndk23c.patch"
 	;;
 aarch64)
 	TERMUX_ARCH=aarch64
 	TERMUX_NDK_VERSION_NUM=23
 	TERMUX_NDK_REVISION=c
+	patch -p1 -i "$REPOROOT/ndk23c.patch"
 	;;
 x86_64)
 	TERMUX_ARCH=x86_64
 	TERMUX_NDK_VERSION_NUM=23
 	TERMUX_NDK_REVISION=c
+	patch -p1 -i "$REPOROOT/ndk23c.patch"
 	;;
 riscv64)
 	TERMUX_ARCH=riscv64
