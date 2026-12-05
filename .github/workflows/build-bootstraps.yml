@@ -79,7 +79,7 @@ jobs:
       - name: Extract artifacts
         run: |
           for archive in build.${{ matrix.arch }}.*/build.${{ matrix.arch }}.*.tar; do
-            echo "[*] Extracting archive $archive..."
+            echo "[*] Extracting archive $archive"
             tar xvf "$archive"
           done
       - name: Generate bootstrap archives
